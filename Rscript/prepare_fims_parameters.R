@@ -241,19 +241,19 @@ parameters_scenarios <- list(
   scenario_without_pp = parameters |>
     dplyr::filter(
       !(fleet %in% c(pp_fleet_name))
-    ),
-  scenario_without_known_M = parameters |>
-    dplyr::filter(
-      !(fleet %in% c(pp_fleet_name))
-    ) |>
-    # change natural mortality
-    dplyr::mutate(
-      value = dplyr::if_else(
-        label == "log_M",
-        value + log(0.01),
-        value
-      )
-    )
+    )#,
+  # scenario_without_known_M = parameters |>
+  #   dplyr::filter(
+  #     !(fleet %in% c(pp_fleet_name))
+  #   ) |>
+  #   # change natural mortality
+  #   dplyr::mutate(
+  #     value = dplyr::if_else(
+  #       label == "log_M",
+  #       value + log(0.01),
+  #       value
+  #     )
+  #   )
 )
 if (egg_production) {
   parameters_scenarios <- c(parameters_scenarios, list(
@@ -284,5 +284,12 @@ parameters_fixed_effects_logdevs <- parameters_scenarios |>
           "constant",
           estimation_type
         )
-      )
+      ) #|>
+      # dplyr::mutate(
+      #   value = dplyr::if_else(
+      #     label == "log_sd" & module_type == "BevertonHolt",
+      #     -0.413,
+      #     value
+      #   )
+      # )
   })

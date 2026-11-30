@@ -936,3 +936,5 @@ if (egg_production) {
     dplyr::select(path, Estimate, Std_Error, p_value) |>
     knitr::kable(digits = 3)
 }
+
+scenario_converged 
