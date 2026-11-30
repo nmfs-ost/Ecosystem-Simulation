@@ -720,7 +720,7 @@ figures_path <- file.path(getwd(), "figures", "ecospace_sefsc")
 fs::dir_create(figures_path)
 
 # save all figures above into a PDF file
-pdf(file.path(figures_path, "ecospace_state_space_figures.pdf"), width = 8, height = 6)
+pdf(file.path(figures_path, "ecospace_state_space_figures_caa.pdf"), width = 8, height = 6)
 print(biomass_comparison_figure)
 print(recruitment_comparison_figure)
 print(f_comparison_figure)

@@ -26,6 +26,9 @@ required_packages <- c(
 # Install required packages
 pak::pkg_install(required_packages, ask = FALSE)
 
+# set random seed for reproducibility
+set.seed(123)
+
 # Source utility scripts
 source(file.path("Rscript", "utils.R"))
 source(file.path("Rscript", "plot_data.R"))
@@ -595,16 +598,7 @@ fit_fims <- parameters |>
   )
 
 # Extract estimates
-year_lookup <- data.frame(
-  year_i = 1:(length(years) + 1),
-  year = c(years, FIMS::get_end_year(data_fims) + 1)
-)
-
 estimates_fims <- FIMS::get_estimates(fit_fims) |>
-  dplyr::left_join(
-    year_lookup, 
-    by = c("year_i")
-  ) |>
   dplyr::mutate(
     uncertainty_label = "se",
     estimate = estimated,
@@ -615,7 +609,7 @@ FIMS::clear()
 
 estimates_fims |>
   dplyr::filter(estimation_type == "fixed_effects" | estimation_type == "random_effects") |>
-  dplyr::select(module_name, label, fleet, year_i, age, input, estimated, uncertainty) |>
+  dplyr::select(module_name, label, fleet, year, age, input, estimated, uncertainty) |>
   print(n = Inf)
 
 # Compare OM and FIMS
@@ -812,7 +806,7 @@ figures_path <- file.path(getwd(), "figures", "ecospace_sefsc")
 fs::dir_create(figures_path)
 
 # save all figures above into a PDF file
-pdf(file.path(figures_path, "ecospace_state_space_figures_caa.pdf"), width = 8, height = 6)
+pdf(file.path(figures_path, "ecospace_state_space_figures_Jan.pdf"), width = 8, height = 6)
 print(biomass_comparison_figure)
 print(recruitment_comparison_figure)
 print(f_comparison_figure)
